@@ -1,0 +1,423 @@
+# 🛠️ Razzi Command Reference
+
+Quick reference for all available commands and useful snippets.
+
+## 📦 Package Management
+
+```bash
+# Install all dependencies
+npm install
+
+# Install a specific package
+npm install package-name
+
+# Install dev dependency
+npm install --save-dev package-name
+
+# Update all packages
+npm update
+
+# Check for outdated packages
+npm outdated
+
+# Clean install (remove node_modules first)
+rm -rf node_modules package-lock.json
+npm install
+```
+
+## 🚀 Development
+
+```bash
+# Start development server
+npm run dev
+
+# Start dev server accessible on network (for mobile testing)
+npm run dev -- --host
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+# Type check
+npm run type-check
+
+# Lint code
+npm run lint
+```
+
+## 📱 PWA & Icons
+
+```bash
+# Generate all icon sizes from SVG
+npx @vite-pwa/assets-generator --preset minimal public/icon.svg
+
+# Generate with custom config
+npx @vite-pwa/assets-generator --preset minimal-2023 public/icon.svg
+
+# Alternative: Using sharp-cli
+npm install -g sharp-cli
+sharp -i public/icon-1024.png -o public/icons/icon-192x192.png resize 192 192
+
+# Check PWA manifest
+curl https://your-domain.com/manifest.json | jq
+
+# Test service worker locally
+npm run build && npm run preview
+```
+
+## 🌐 Deployment
+
+```bash
+# Vercel
+npm install -g vercel
+vercel                    # Deploy to preview
+vercel --prod            # Deploy to production
+vercel ls                # List deployments
+vercel rm deployment-url # Remove deployment
+
+# Netlify
+npm install -g netlify-cli
+netlify login
+netlify init             # First time setup
+netlify deploy           # Deploy preview
+netlify deploy --prod    # Deploy to production
+netlify open             # Open dashboard
+
+# Build only (for any host)
+npm run build            # Output in /dist folder
+```
+
+## 🔍 Testing & Debugging
+
+```bash
+# Test PWA score with Lighthouse CLI
+npm install -g lighthouse
+lighthouse https://your-domain.com --view
+
+# Check bundle size
+npm run build
+ls -lh dist/assets/      # View file sizes
+
+# Analyze bundle
+npm install -g source-map-explorer
+npm run build
+source-map-explorer dist/assets/*.js
+
+# Test on local network
+# Find your IP first:
+ifconfig | grep inet          # Mac/Linux
+ipconfig                      # Windows
+# Then visit http://YOUR_IP:3000 on mobile
+```
+
+## 🛠️ Useful Git Commands
+
+```bash
+# Initial setup
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/username/razzi.git
+git push -u origin main
+
+# Daily workflow
+git status
+git add .
+git commit -m "Your message"
+git push
+
+# Create feature branch
+git checkout -b feature/your-feature
+git push -u origin feature/your-feature
+
+# Update from main
+git checkout main
+git pull
+git checkout feature/your-feature
+git merge main
+```
+
+## 🔧 Troubleshooting Commands
+
+```bash
+# Clear all caches
+# Chrome DevTools → Application → Storage → Clear site data
+
+# Force service worker update
+# DevTools → Application → Service Workers → Update
+
+# Unregister service worker
+# DevTools → Application → Service Workers → Unregister
+
+# Reset Vercel deployment
+vercel rm --yes $(vercel ls -t 10 -m)
+vercel --prod
+
+# Check port usage
+lsof -i :3000              # Mac/Linux
+netstat -ano | findstr :3000  # Windows
+
+# Kill process on port
+kill -9 $(lsof -t -i:3000)    # Mac/Linux
+# Or find PID with netstat and use Task Manager on Windows
+```
+
+## 📊 Performance Commands
+
+```bash
+# Lighthouse CI
+npm install -g @lhci/cli
+lhci autorun --collect.url=https://your-domain.com
+
+# Bundle analysis
+npm run build -- --mode=analyze
+
+# Test loading speed
+curl -w "@curl-format.txt" -o /dev/null -s https://your-domain.com
+
+# Create curl-format.txt:
+echo 'time_namelookup: %{time_namelookup}
+time_connect: %{time_connect}
+time_starttransfer: %{time_starttransfer}
+time_total: %{time_total}' > curl-format.txt
+```
+
+## 🎨 Asset Commands
+
+```bash
+# Optimize images
+npm install -g imagemin-cli
+imagemin public/images/* --out-dir=public/images/optimized
+
+# Convert to WebP
+npm install -g cwebp-bin
+for f in public/images/*.{jpg,png}; do 
+  cwebp -q 80 "$f" -o "${f%.*}.webp"
+done
+
+# Generate favicons
+npm install -g favicons
+favicons public/icon.png
+
+# Compress SVGs
+npm install -g svgo
+svgo -f public/icons -o public/icons/compressed
+```
+
+## 🔒 Security Commands
+
+```bash
+# Check for vulnerabilities
+npm audit
+
+# Fix vulnerabilities
+npm audit fix
+
+# Force fix (may break things)
+npm audit fix --force
+
+# Check security headers
+curl -I https://your-domain.com
+
+# Test SSL certificate
+openssl s_client -connect your-domain.com:443 -servername your-domain.com
+```
+
+## 📱 Device Testing
+
+```bash
+# QR code for easy mobile access (install qrcode-terminal)
+npm install -g qrcode-terminal
+qrcode-terminal "http://$(ipconfig getifaddr en0):3000"
+
+# Or use localhost.run for public URL
+ssh -R 80:localhost:3000 localhost.run
+
+# Or use ngrok
+npm install -g ngrok
+ngrok http 3000
+```
+
+## 🔄 Update Commands
+
+```bash
+# Update Razzi dependencies
+npm update
+
+# Update specific package
+npm update package-name
+
+# Check for major updates
+npx npm-check-updates
+
+# Update to latest versions (interactive)
+npx npm-check-updates -u
+npm install
+
+# Update global packages
+npm update -g
+```
+
+## 📋 Helpful Aliases
+
+Add to `~/.bashrc` or `~/.zshrc`:
+
+```bash
+# Razzi aliases
+alias razzi-dev="npm run dev"
+alias razzi-build="npm run build"
+alias razzi-deploy="vercel --prod"
+alias razzi-test="npm run lint && npm run type-check"
+
+# Icon generation
+alias razzi-icons="npx @vite-pwa/assets-generator --preset minimal public/icon.svg"
+
+# Quick mobile test
+alias razzi-mobile="npm run dev -- --host && qrcode-terminal http://$(ipconfig getifaddr en0):3000"
+
+# Clean and fresh start
+alias razzi-fresh="rm -rf node_modules package-lock.json && npm install"
+```
+
+## 🎯 Quick Tasks
+
+### Add New Screen
+```bash
+# 1. Create component
+touch components/MyNewScreen.tsx
+
+# 2. Add to App.tsx navigation
+# Add to implementedScreens array
+# Add case in renderCurrentScreen()
+# Add tab bar item if needed
+
+# 3. Test
+npm run dev
+```
+
+### Update Theme Colors
+```bash
+# 1. Edit /styles/globals.css
+# Search for --olo: #00FFCC
+# Replace with your color
+
+# 2. Edit /public/manifest.json
+# Update theme_color
+
+# 3. Rebuild
+npm run build
+```
+
+### Force PWA Update
+```bash
+# 1. Edit /public/service-worker.js
+# Line 2: const CACHE_NAME = 'razzi-v2' (increment)
+
+# 2. Deploy
+npm run build
+vercel --prod
+
+# 3. Users will get update on next visit
+```
+
+## 🔍 Debug Commands
+
+```bash
+# Check if port is in use
+lsof -i :3000
+
+# View build output
+npm run build -- --debug
+
+# Check TypeScript errors
+npx tsc --noEmit
+
+# Check for unused dependencies
+npx depcheck
+
+# Find large files
+du -sh dist/* | sort -hr
+
+# View service worker logs
+# Chrome DevTools → Application → Service Workers → Check logs
+```
+
+## 📝 Documentation Commands
+
+```bash
+# Generate JSDoc
+npm install -g jsdoc
+jsdoc -r components/ -d docs/
+
+# Create component diagram
+npm install -g madge
+madge --image graph.png components/
+
+# Count lines of code
+find . -name '*.tsx' -o -name '*.ts' | xargs wc -l
+```
+
+## 🎉 Quick Wins
+
+```bash
+# Full deploy from scratch
+npm install && \
+npx @vite-pwa/assets-generator --preset minimal public/icon.svg && \
+npm run build && \
+vercel --prod
+
+# Test everything
+npm run lint && \
+npm run type-check && \
+npm run build && \
+npm run preview
+
+# Clean slate
+git clean -fdx && \
+npm install && \
+npm run dev
+```
+
+## 🆘 Emergency Commands
+
+```bash
+# Something broke? Reset everything:
+rm -rf node_modules package-lock.json dist .next
+npm cache clean --force
+npm install
+npm run dev
+
+# Deployment failed? Force refresh:
+vercel rm --yes $(vercel ls | head -1)
+npm run build
+vercel --prod --force
+
+# Service worker won't update? Nuclear option:
+# DevTools → Application → Clear storage → Clear site data
+# Then hard refresh: Cmd+Shift+R
+```
+
+---
+
+## 💡 Pro Tips
+
+1. **Create .env file** for environment variables
+2. **Use .nvmrc** to lock Node version
+3. **Add pre-commit hooks** with husky
+4. **Set up GitHub Actions** for auto-deploy
+5. **Use Vercel/Netlify CLI** for instant previews
+
+## 🔗 Useful Resources
+
+- Vite Docs: https://vitejs.dev
+- React Docs: https://react.dev
+- Tailwind Docs: https://tailwindcss.com
+- PWA Docs: https://web.dev/progressive-web-apps
+- Vercel Docs: https://vercel.com/docs
+
+---
+
+**Keep this file handy!** Bookmark it or pin it in your editor. 📌

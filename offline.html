@@ -1,0 +1,405 @@
+import React, { useState } from 'react';
+import { Camera, Navigation, CheckCircle, Upload, DollarSign, Star, ArrowLeft, Clock, MapPin } from 'lucide-react';
+import { Button } from './ui/button';
+import { Card } from './ui/card';
+import { motion, AnimatePresence } from 'motion/react';
+import { ImageWithFallback } from './figma/ImageWithFallback';
+
+interface PhotographerJourneyProps {
+  onNavigate: (screen: string) => void;
+}
+
+export function PhotographerJourney({ onNavigate }: PhotographerJourneyProps) {
+  const [currentStep, setCurrentStep] = useState<'new-booking' | 'en-route' | 'shooting' | 'uploading' | 'completed'>('new-booking');
+  
+  const booking = {
+    id: 'BK-12345',
+    client: 'Sarah Chen',
+    clientAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face',
+    session: 'Portrait Session',
+    location: '123 Main St, Los Angeles, CA',
+    time: '2:00 PM',
+    duration: '1 hour',
+    payment: '$150',
+    distance: '0.8 mi',
+    estimatedTime: '10 min'
+  };
+
+  const renderNewBooking = () => (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      className="space-y-6"
+    >
+      <div className="text-center">
+        <motion.div
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ delay: 0.2, type: 'spring' }}
+          className="w-20 h-20 bg-olo rounded-full flex items-center justify-center mx-auto mb-4"
+        >
+          <Camera className="text-black" size={40} />
+        </motion.div>
+        <h2 className="text-2xl font-bold text-foreground mb-2">New Booking Request!</h2>
+        <p className="text-muted-foreground">You have a new photography session request</p>
+      </div>
+
+      <Card className="p-6">
+        <div className="flex items-center space-x-4 mb-4">
+          <ImageWithFallback
+            src={booking.clientAvatar}
+            alt={booking.client}
+            className="w-16 h-16 rounded-full"
+          />
+          <div>
+            <h3 className="font-semibold text-foreground">{booking.client}</h3>
+            <div className="flex items-center text-sm text-muted-foreground">
+              <Star className="w-4 h-4 text-yellow-500 fill-yellow-500 mr-1" />
+              <span>4.9 • 24 bookings</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">Session:</span>
+            <span className="font-medium text-foreground">{booking.session}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">Time:</span>
+            <span className="font-medium text-foreground">{booking.time} • {booking.duration}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">Location:</span>
+            <span className="font-medium text-foreground text-right flex-1 ml-4">{booking.location}</span>
+          </div>
+          <div className="flex justify-between items-center pt-3 border-t border-border">
+            <span className="text-muted-foreground">Payment:</span>
+            <span className="font-bold text-olo text-xl">{booking.payment}</span>
+          </div>
+        </div>
+      </Card>
+
+      <div className="flex gap-3">
+        <Button
+          variant="outline"
+          className="flex-1"
+          onClick={() => onNavigate('home')}
+        >
+          Decline
+        </Button>
+        <Button
+          className="flex-1 bg-olo hover:bg-olo/90 text-black"
+          onClick={() => setCurrentStep('en-route')}
+        >
+          Accept Booking
+        </Button>
+      </div>
+    </motion.div>
+  );
+
+  const renderEnRoute = () => (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="space-y-6"
+    >
+      <Card className="p-6 bg-gradient-to-r from-olo/10 to-olo/5 border-olo/20">
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <h3 className="font-semibold text-foreground">On the way to client</h3>
+            <p className="text-sm text-muted-foreground">Client is being notified</p>
+          </div>
+          <div className="w-12 h-12 bg-olo rounded-full flex items-center justify-center animate-pulse">
+            <Navigation className="text-black" size={24} />
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center">
+              <MapPin className="w-5 h-5 text-olo mr-2" />
+              <span className="text-sm text-foreground">{booking.distance}</span>
+            </div>
+            <div className="flex items-center">
+              <Clock className="w-5 h-5 text-olo mr-2" />
+              <span className="text-sm text-foreground">{booking.estimatedTime}</span>
+            </div>
+          </div>
+        </div>
+      </Card>
+
+      <Card className="p-6">
+        <h4 className="font-semibold text-foreground mb-3">Client Details</h4>
+        <div className="flex items-center space-x-3 mb-4">
+          <ImageWithFallback
+            src={booking.clientAvatar}
+            alt={booking.client}
+            className="w-12 h-12 rounded-full"
+          />
+          <div>
+            <p className="font-medium text-foreground">{booking.client}</p>
+            <p className="text-sm text-muted-foreground">{booking.session}</p>
+          </div>
+        </div>
+        <p className="text-sm text-muted-foreground mb-2">Location</p>
+        <p className="text-sm text-foreground">{booking.location}</p>
+      </Card>
+
+      <div className="flex gap-3">
+        <Button
+          variant="outline"
+          className="flex-1"
+          onClick={() => {}}
+        >
+          <Navigation size={20} className="mr-2" />
+          Open Maps
+        </Button>
+        <Button
+          className="flex-1 bg-olo hover:bg-olo/90 text-black"
+          onClick={() => setCurrentStep('shooting')}
+        >
+          I've Arrived
+        </Button>
+      </div>
+    </motion.div>
+  );
+
+  const renderShooting = () => (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="space-y-6"
+    >
+      <Card className="p-6 bg-gradient-to-r from-green-500/10 to-olo/10 border-green-500/20">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="font-semibold text-foreground">Session in Progress</h3>
+            <p className="text-sm text-muted-foreground">Started at {booking.time}</p>
+          </div>
+          <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+            <Camera className="text-white" size={24} />
+          </div>
+        </div>
+      </Card>
+
+      <Card className="p-6">
+        <h4 className="font-semibold text-foreground mb-4">Session Timer</h4>
+        <div className="text-center">
+          <div className="text-5xl font-bold text-olo mb-2">34:12</div>
+          <p className="text-sm text-muted-foreground">of 60:00 minutes</p>
+          <div className="mt-4 w-full bg-muted rounded-full h-2">
+            <div className="bg-olo h-2 rounded-full" style={{ width: '57%' }}></div>
+          </div>
+        </div>
+      </Card>
+
+      <Card className="p-6">
+        <h4 className="font-semibold text-foreground mb-3">Quick Tips</h4>
+        <ul className="space-y-2 text-sm text-muted-foreground">
+          <li>✓ Make your client comfortable</li>
+          <li>✓ Try different angles and poses</li>
+          <li>✓ Check lighting regularly</li>
+          <li>✓ Take more shots than needed</li>
+        </ul>
+      </Card>
+
+      <Button
+        className="w-full bg-olo hover:bg-olo/90 text-black"
+        onClick={() => setCurrentStep('uploading')}
+      >
+        <CheckCircle size={20} className="mr-2" />
+        End Session
+      </Button>
+    </motion.div>
+  );
+
+  const renderUploading = () => (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="space-y-6"
+    >
+      <div className="text-center">
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
+          className="w-20 h-20 bg-olo/20 rounded-full flex items-center justify-center mx-auto mb-4"
+        >
+          <Upload className="text-olo" size={40} />
+        </motion.div>
+        <h2 className="text-2xl font-bold text-foreground mb-2">Processing Photos</h2>
+        <p className="text-muted-foreground">Your photos are being uploaded and processed</p>
+      </div>
+
+      <Card className="p-6">
+        <div className="space-y-4">
+          <div className="flex justify-between items-center">
+            <span className="text-sm text-muted-foreground">Photos taken</span>
+            <span className="font-semibold text-foreground">45 photos</span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span className="text-sm text-muted-foreground">Upload progress</span>
+            <span className="font-semibold text-olo">87%</span>
+          </div>
+          <div className="w-full bg-muted rounded-full h-2">
+            <motion.div
+              initial={{ width: '0%' }}
+              animate={{ width: '87%' }}
+              transition={{ duration: 2 }}
+              className="bg-olo h-2 rounded-full"
+            />
+          </div>
+        </div>
+      </Card>
+
+      <div className="flex items-center justify-center">
+        <motion.div
+          animate={{ scale: [1, 1.05, 1] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+        >
+          <Button
+            className="bg-olo hover:bg-olo/90 text-black"
+            onClick={() => setCurrentStep('completed')}
+          >
+            Complete Upload
+          </Button>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+
+  const renderCompleted = () => (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      className="space-y-6"
+    >
+      <div className="text-center">
+        <motion.div
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
+          className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4"
+        >
+          <CheckCircle className="text-white" size={40} />
+        </motion.div>
+        <h2 className="text-2xl font-bold text-foreground mb-2">Session Complete!</h2>
+        <p className="text-muted-foreground">Great work! Your payment is being processed</p>
+      </div>
+
+      <Card className="p-6 bg-gradient-to-r from-olo/10 to-olo/5 border-olo/20">
+        <h4 className="font-semibold text-foreground mb-4">Earnings Summary</h4>
+        <div className="space-y-3">
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">Session fee</span>
+            <span className="font-medium text-foreground">$150.00</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">Platform fee (20%)</span>
+            <span className="font-medium text-foreground">-$30.00</span>
+          </div>
+          <div className="flex justify-between pt-3 border-t border-border">
+            <span className="font-semibold text-foreground">Your earnings</span>
+            <span className="font-bold text-olo text-2xl">$120.00</span>
+          </div>
+        </div>
+      </Card>
+
+      <Card className="p-6">
+        <h4 className="font-semibold text-foreground mb-3">Session Details</h4>
+        <div className="space-y-2 text-sm">
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">Photos delivered</span>
+            <span className="text-foreground">45 photos</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">Duration</span>
+            <span className="text-foreground">52 minutes</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">Client</span>
+            <span className="text-foreground">{booking.client}</span>
+          </div>
+        </div>
+      </Card>
+
+      <div className="flex gap-3">
+        <Button
+          variant="outline"
+          className="flex-1"
+          onClick={() => onNavigate('home')}
+        >
+          Back to Home
+        </Button>
+        <Button
+          className="flex-1 bg-olo hover:bg-olo/90 text-black"
+          onClick={() => setCurrentStep('new-booking')}
+        >
+          Find Next Job
+        </Button>
+      </div>
+    </motion.div>
+  );
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <div className="px-4 pt-12 pb-4 bg-background border-b border-border">
+        <div className="flex items-center justify-between">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => onNavigate('home')}
+            className="rounded-full"
+          >
+            <ArrowLeft size={24} />
+          </Button>
+          <h1 className="text-lg font-semibold">Photographer Journey</h1>
+          <div className="w-10" /> {/* Spacer */}
+        </div>
+      </div>
+
+      {/* Progress Steps */}
+      <div className="px-4 py-6 border-b border-border">
+        <div className="flex items-center justify-between max-w-md mx-auto">
+          {['new-booking', 'en-route', 'shooting', 'uploading', 'completed'].map((step, index) => (
+            <div key={step} className="flex items-center">
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
+                  currentStep === step
+                    ? 'bg-olo text-black'
+                    : index < ['new-booking', 'en-route', 'shooting', 'uploading', 'completed'].indexOf(currentStep)
+                    ? 'bg-olo/30 text-olo'
+                    : 'bg-muted text-muted-foreground'
+                }`}
+              >
+                {index + 1}
+              </div>
+              {index < 4 && (
+                <div
+                  className={`w-8 h-0.5 ${
+                    index < ['new-booking', 'en-route', 'shooting', 'uploading', 'completed'].indexOf(currentStep)
+                      ? 'bg-olo'
+                      : 'bg-muted'
+                  }`}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="px-4 py-6">
+        <AnimatePresence mode="wait">
+          {currentStep === 'new-booking' && renderNewBooking()}
+          {currentStep === 'en-route' && renderEnRoute()}
+          {currentStep === 'shooting' && renderShooting()}
+          {currentStep === 'uploading' && renderUploading()}
+          {currentStep === 'completed' && renderCompleted()}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}

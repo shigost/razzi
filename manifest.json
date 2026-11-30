@@ -1,0 +1,62 @@
+import React from 'react';
+import { motion } from 'motion/react';
+
+export function PhotographerCardSkeleton() {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="p-4 rounded-xl bg-card border border-border"
+    >
+      <div className="flex items-center space-x-3 mb-3">
+        <div className="w-12 h-12 rounded-full bg-muted animate-pulse" />
+        <div className="flex-1 space-y-2">
+          <div className="h-4 bg-muted rounded w-3/4 animate-pulse" />
+          <div className="h-3 bg-muted rounded w-1/2 animate-pulse" />
+        </div>
+      </div>
+      <div className="space-y-2">
+        <div className="h-3 bg-muted rounded w-full animate-pulse" />
+        <div className="h-3 bg-muted rounded w-2/3 animate-pulse" />
+      </div>
+    </motion.div>
+  );
+}
+
+export function MapSkeleton() {
+  return (
+    <div className="w-full h-full bg-muted animate-pulse rounded-2xl flex items-center justify-center">
+      <div className="text-muted-foreground">Loading map...</div>
+    </div>
+  );
+}
+
+export function GallerySkeleton() {
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      {[...Array(6)].map((_, i) => (
+        <div key={i} className="aspect-[3/4] bg-muted animate-pulse rounded-lg" />
+      ))}
+    </div>
+  );
+}
+
+export function ListItemSkeleton() {
+  return (
+    <div className="p-4 rounded-xl bg-card border border-border space-y-3">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center space-x-3">
+          <div className="w-16 h-16 rounded-full bg-muted animate-pulse" />
+          <div className="space-y-2">
+            <div className="h-4 bg-muted rounded w-32 animate-pulse" />
+            <div className="h-3 bg-muted rounded w-24 animate-pulse" />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <div className="h-4 bg-muted rounded w-16 animate-pulse" />
+          <div className="h-3 bg-muted rounded w-12 animate-pulse" />
+        </div>
+      </div>
+    </div>
+  );
+}

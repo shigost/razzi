@@ -1,0 +1,271 @@
+# 🎯 Razzi Pitch Website Mode
+
+## Overview
+
+Razzi now has **two modes**:
+1. **Pitch Website** (default) - Professional presentation for investors/stakeholders
+2. **Live App Demo** - Fully functional mobile app prototype
+
+## How It Works
+
+### First Load
+When users visit Razzi, they see a **professional pitch website** with:
+- Hero section with compelling copy
+- Interactive device mockups (iPhone + MacBook)
+- Feature showcase
+- Stats and social proof
+- Call-to-action buttons
+
+### Entering the App
+Users can click "Launch App" or "Try Demo" to:
+1. See the loading animation
+2. Enter the full working app
+3. Test all features interactively
+4. Return to pitch mode via "Exit Demo" button
+
+## Perfect For
+
+### 📊 Investor Pitches
+- Show professional landing page
+- Demo live functionality
+- Highlight key features
+- Display metrics and traction
+
+### 🎨 Client Presentations
+- Present the concept professionally
+- Let clients test the app
+- Showcase both mobile and desktop
+- Professional first impression
+
+### 🚀 Marketing Site
+- Use as actual product website
+- Drive signups/downloads
+- SEO-friendly landing page
+- Conversion-optimized
+
+### 💼 Portfolio Showcase
+- Demonstrate your skills
+- Show full product thinking
+- Interactive case study
+- Impress potential employers
+
+## File Structure
+
+```
+/components/
+├── PitchWebsite.tsx      → Landing page & marketing
+├── DeviceMockup.tsx      → Phone & laptop frames
+├── LoadingScreen.tsx     → Intro animation
+└── [App Components]      → Functional app
+
+/App.tsx                  → Manages pitch/app modes
+```
+
+## Customization
+
+### Update Pitch Copy
+Edit `/components/PitchWebsite.tsx`:
+```tsx
+<h1>Your Custom Headline</h1>
+<p>Your custom description</p>
+```
+
+### Change Stats
+Edit the `<StatCard>` components:
+```tsx
+<StatCard number="10K+" label="Your Metric" />
+```
+
+### Modify Features
+Update the `<FeatureCard>` sections:
+```tsx
+<FeatureCard
+  icon={YourIcon}
+  title="Feature Name"
+  description="Feature description"
+/>
+```
+
+### Device Mockups
+The mockups show:
+- **Phone**: Mobile app with map, bookings, navigation
+- **Desktop**: Dashboard with stats and live map
+
+Customize in `/components/DeviceMockup.tsx`
+
+## Screenshots for Pitch
+
+### Recommended Setup
+1. **Hero**: Show both device mockups side-by-side
+2. **Demo**: Click play to enter live app
+3. **Features**: Highlight 6 core features
+4. **Stats**: Social proof (users, bookings, ratings)
+5. **CTA**: Clear call-to-action buttons
+
+### For Video Demos
+1. Start on pitch website
+2. Click "Launch App"
+3. Show loading animation
+4. Navigate through app features
+5. Click "Exit Demo" to return
+
+## Deployment Options
+
+### Option 1: Pitch Mode Only
+Perfect for presentations:
+```tsx
+// App.tsx - Set default mode
+const [mode, setMode] = useState<'pitch' | 'app'>('pitch');
+```
+
+### Option 2: Direct to App
+Skip pitch for actual product:
+```tsx
+// App.tsx - Set default mode
+const [mode, setMode] = useState<'pitch' | 'app'>('app');
+```
+
+### Option 3: Both (Current)
+Pitch first, app on demand:
+- Great for investor decks
+- Good for marketing sites
+- Best for showcasing
+
+## URL Parameters (Future)
+
+You could add:
+```tsx
+// Check URL for mode
+const urlParams = new URLSearchParams(window.location.search);
+const initialMode = urlParams.get('demo') === 'true' ? 'app' : 'pitch';
+```
+
+Then share:
+- `yourdomain.com` → Pitch website
+- `yourdomain.com?demo=true` → Direct to app
+
+## Tips for Pitching
+
+### For Investors
+1. Start with pitch website (big picture)
+2. Highlight traction metrics
+3. Demo key user flows
+4. Show both mobile and desktop
+5. Emphasize market opportunity
+
+### For Clients
+1. Focus on features they need
+2. Let them test interactively
+3. Show professional polish
+4. Answer questions in real-time
+5. Custom demo flows
+
+### For Hiring
+1. Show technical skills
+2. Explain architecture choices
+3. Demonstrate attention to detail
+4. Highlight design thinking
+5. Walk through code (if asked)
+
+## What's Different from Mobile PWA?
+
+| Aspect | PWA Mode | Pitch Mode |
+|--------|----------|------------|
+| Purpose | Actual product | Presentation |
+| Entry Point | Direct to app | Landing page first |
+| Focus | Functionality | Marketing + functionality |
+| Target | End users | Investors/stakeholders |
+| Install Prompt | Yes | Optional |
+| Analytics | Product metrics | Marketing metrics |
+
+## Current Features
+
+### Pitch Website ✅
+- Professional hero section
+- Device mockups with screenshots
+- Feature cards (6 core features)
+- Stats section (4 metrics)
+- CTA buttons
+- Responsive design
+- Dark mode support
+
+### Live App Demo ✅
+- Full booking flow
+- Map with photographers
+- Social feed
+- Profile management
+- Order tracking
+- Real-time features
+- Loading animation
+- Exit to pitch button
+
+## Next Steps
+
+### Enhance Pitch
+- [ ] Add video demo
+- [ ] Include testimonials
+- [ ] Show pricing plans
+- [ ] Add team section
+- [ ] FAQ section
+- [ ] Email signup form
+
+### Polish Demo
+- [ ] Guided tour
+- [ ] Sample data toggle
+- [ ] Feature highlights
+- [ ] Annotation mode
+- [ ] Demo reset button
+
+### Analytics
+- [ ] Track button clicks
+- [ ] Monitor demo engagement
+- [ ] A/B test copy
+- [ ] Conversion tracking
+
+## Quick Toggles
+
+### Disable Pitch Mode
+```tsx
+// App.tsx
+const [mode, setMode] = useState<'pitch' | 'app'>('app');
+```
+
+### Hide Exit Button
+```tsx
+// App.tsx - Remove this:
+<button onClick={handleExitToHome}>Exit Demo</button>
+```
+
+### Skip Loading Screen
+```tsx
+// App.tsx
+const [isLoading, setIsLoading] = useState(false);
+```
+
+## Best Practices
+
+1. **Keep pitch concise** - Decision makers are busy
+2. **Demo is king** - Let the product speak
+3. **Mobile first** - Most impressive on phone
+4. **Fast loading** - First impression matters
+5. **Clear CTA** - Make next steps obvious
+
+## Resources
+
+- **Pitch Deck**: Combine with slides for context
+- **Demo Script**: Prepare talking points
+- **FAQs**: Have answers ready
+- **Metrics**: Know your numbers
+- **Vision**: Articulate the opportunity
+
+---
+
+**Perfect for:**
+- 🎯 Investor meetings
+- 💼 Client presentations
+- 📱 Product launches
+- 🎨 Portfolio pieces
+- 🏆 Pitch competitions
+- 🚀 Demo days
+
+**Ready to pitch? Launch the app and impress!** 🎉
